@@ -14,8 +14,9 @@ import streamlit as st
 
 import crystal as cx
 import pauling
+import ceramics_tools
 
-st.set_page_config(page_title="Ceramic Unit Cell Viewer", page_icon="🧊", layout="wide")
+st.set_page_config(page_title="Kaoline3D", page_icon="🧊", layout="wide")
 
 CAMERAS = {
     "Free (drag to rotate)": dict(eye=(1.7, 1.5, 1.2), up=(0, 0, 1)),
@@ -141,9 +142,15 @@ def hover_text(label, wy, p, M, i=None, vacant=False):
 # --------------------------------------------------------------------------
 #  Sidebar
 # --------------------------------------------------------------------------
-st.title("🧊 Ceramic Unit Cell Viewer")
+st.title("🧊 Kaoline3D")
+st.markdown(
+    "<div style='opacity:0.8; font-size:0.92rem; line-height:1.6; margin-top:-0.6rem; margin-bottom:0.6rem'>"
+    "<b>Developed by:</b> Mohib Mehdi (MME 24-28) &nbsp;&nbsp;|&nbsp;&nbsp; "
+    "<b>Content &amp; Curriculum Support:</b> Hamza Aizaz (MME 24-28)"
+    "</div>", unsafe_allow_html=True)
 
-tab_viewer, tab_pauling = st.tabs(["🧊 Unit cell viewer", "📘 How structures form · Pauling's rules"])
+tab_viewer, tab_pauling, tab_tools = st.tabs(["🧊 Unit cell viewer", "📘 How structures form · Pauling's rules",
+                                              "🧰 Glass, additives & sintering tools"])
 
 with tab_viewer:
     st.caption("Drag to rotate, scroll to zoom. Hover any atom to see its position, its crystal direction "
@@ -533,3 +540,7 @@ with tab_viewer:
 
 with tab_pauling:
     pauling.render(B)
+
+
+with tab_tools:
+    ceramics_tools.render()

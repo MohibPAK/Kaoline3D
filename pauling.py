@@ -1,5 +1,5 @@
 """
-Pauling's rules tab for the Ceramic Unit Cell Viewer.
+Pauling's rules tab for the Kaoline3D.
 
 render(B) draws one section at a time:
   0 Overview             how a ceramic structure forms, step by step
